@@ -2,15 +2,17 @@ import { Link } from 'react-router-dom';
 import { ERA_MORE } from '../data/eras.js';
 import { nationById } from '../data/nations.js';
 import { PersonLink, PeekChip } from './BookPeek.jsx';
+import { MapEraLink } from './MapLink.jsx';
 
 // "Period summary & key people" body: a fuller summary, then People and Nations chip lines.
-export default function EraMore({ era, people }) {
+export default function EraMore({ era, people, map = true }) {
   const more = ERA_MORE[era.id];
   const paras = more?.detail || [era.summary];
   const nations = (more?.nations || []).map((id) => nationById[id]).filter(Boolean);
   return (
     <>
       {paras.map((t, i) => <p key={i}>{t}</p>)}
+      {map && <MapEraLink eraId={era.id} />}
       {(people.length > 0 || nations.length > 0) && (
         <div className="chip-lines era-chips">
           {people.length > 0 && (

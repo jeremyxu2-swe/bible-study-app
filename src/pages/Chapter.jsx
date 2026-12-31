@@ -6,6 +6,7 @@ import EsvText from '../components/EsvText.jsx';
 import LevelToggle, { KeyVerse } from '../components/LevelToggle.jsx';
 import { noteKey } from '../store/notes.js';
 import { useLevel } from '../store/prefs.js';
+import { MapChip } from '../components/MapLink.jsx';
 import { SectionTimeline, PeopleChips, NationChips } from './Book.jsx';
 
 export default function Chapter() {
@@ -44,7 +45,7 @@ export default function Chapter() {
                 <h1 className="h1">{book.name} {n}</h1>
                 <div className="level-box"><LevelToggle /></div>
               </div>
-              <div className="muted" style={{ fontSize: 'calc(14px * var(--ts))' }}>Chapter {n} of {book.chapters}</div>
+              <div className="row"><span className="muted" style={{ fontSize: 'calc(14px * var(--ts))' }}>Chapter {n} of {book.chapters}</span><MapChip bookId={book.id} ch={n} year /></div>
             </div>
 
             <ChapterSummary key={`${book.id}-${n}`} book={book} n={n} level={level} text={c.text} />

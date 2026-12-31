@@ -81,3 +81,14 @@ One-time setup:
 4. Deploy: `npx supabase functions deploy esv-passage --no-verify-jwt` (the app uses a publishable key, which isn't a JWT; `supabase/config.toml` says the same).
 
 Recently read chapters are saved on the device (IndexedDB) for offline reading, within the ESV terms: no more than 500 verses in total and never more than half of a book; the oldest chapters are removed first. Apocrypha books keep their old behavior (the ESV API doesn't serve them).
+
+## Bible Map
+
+**Bible Summaries → Bible Map** (`/map`) shows the kingdoms, borders and journeys from 930 to 530 BC. The slider has two modes: **Years** moves through time, and **Books** moves through one book's chapters, so the map follows along as you read. Book, chapter, Kings, Daniel and period pages link to it.
+
+- `src/data/mapChapters.js` — the year and place of every chapter, and how sure each date is. Edit this to correct a date.
+- `src/map/history.json` — kings, events, journeys, prophets, places and verse text (Berean Standard Bible, public domain).
+- `src/map/geo.json` — the regions and who ruled each one from which year (`hist`: `[year, ruler, overlord, uncertain]`, BC years are negative), plus coasts and rivers.
+- `src/map/engine.js` — draws the map. It loads only when the page opens.
+
+Borders are approximate and were drawn for this map. Place data: [OpenBible.info](https://www.openbible.info/geo/), CC BY 4.0. Coasts, rivers and terrain: Natural Earth, public domain.

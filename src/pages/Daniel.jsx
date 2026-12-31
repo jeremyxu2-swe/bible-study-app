@@ -153,6 +153,7 @@ export default function Daniel() {
           {/* Intro text is our own static content (data/danielProphecies.js), with <b> for emphasis. */}
           <div className="dp-intro" dangerouslySetInnerHTML={{ __html: level === 'simple' ? C.simple : C.full + ' Each line says how the verse came to pass; tap it for the verse.' + (level === 'detailed' ? ' The source for each date is listed under its verse.' : '') }} />
           <Link to="/daniel/background" className="db-cta"><b>New to Daniel? Start with the background</b><span>The empires and wars behind these visions, from Babylon to the Maccabees ›</span></Link>
+          <Link to="/map?b=daniel&c=1" className="db-cta"><b>Daniel’s world on the map</b><span>Babylon and early Persia in Daniel’s lifetime, chapter by chapter ›</span></Link>
           <nav className="dp-bar" aria-label="Sections of this chapter">{toc('dp-bar-a')}</nav>
           <div className="dp-listbar">
             <span>Tap a line to read its verse.</span>

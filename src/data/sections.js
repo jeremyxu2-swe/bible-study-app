@@ -12,6 +12,7 @@ export const SECTIONS = [
     color: '#D9B26A',
     pages: [
       { id: 'books', label: 'Books & Timeline', tab: 'Books', icon: 'books', to: '/', count: 66, match: ['/', '/book/', '/nation/', '/church/'] },
+      { id: 'map', label: 'Bible Map', tab: 'Map', icon: 'map', to: '/map', match: ['/map'] },
       { id: 'people', label: 'People', tab: 'People', icon: 'people', to: '/people', match: ['/people'] },
       { id: 'powers', label: 'Geopolitical Timeline', icon: 'globe', to: '/empire', match: ['/empire'] },
       { id: 'kings', label: 'Kings & Prophets', tab: 'Kings', icon: 'crown', to: '/kings', match: ['/kings'] },
