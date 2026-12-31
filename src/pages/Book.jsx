@@ -18,6 +18,7 @@ import LevelToggle, { KeyVerse } from '../components/LevelToggle.jsx';
 import { useNotes, noteKey } from '../store/notes.js';
 import { useLevel } from '../store/prefs.js';
 import Ref from '../components/Ref.jsx';
+import { MapBookLink, MapChip } from '../components/MapLink.jsx';
 import { pageZoom } from '../utils/zoom.js';
 
 // Section tabs for a book, pinned to the top of the screen as you scroll.
@@ -244,6 +245,7 @@ export default function Book() {
             </div>
 
             <SummaryCard book={book} sum={sum} level={sumLevel} realLevel={level} deep={deep} />
+            <MapBookLink book={book} />
             {book.id === 'leviticus' && <Link to="/study/leviticus" className="dp-booklink"><b>Study Leviticus</b><span>The offerings, priests, Day of Atonement, feasts and symbols, and how each points to Christ ›</span></Link>}
             {book.id === 'acts' && <Link to="/journeys" className="dp-booklink"><b>Paul’s missionary journeys</b><span>The four journeys on a map, every stop, and the cities that received his letters ›</span></Link>}
             {book.id === 'daniel' && <Link to="/daniel/background" className="dp-booklink"><b>Background: the wars behind Daniel</b><span>Persia, Alexander, the kings of the north and south, and the Maccabees, before you read ›</span></Link>}
@@ -263,6 +265,7 @@ export default function Book() {
                 {detailed && sec.event && <div className="muted" style={{ fontSize: 'calc(14px * var(--ts))' }}>Event: {sec.event}</div>}
                 {/* Same font and size at every reading level (only the wording changes). */}
                 <SectionSummary key={sec.start} book={book} sec={sec} level={level} className="serif ink-2 sec-sum" style={{ margin: 0, fontStyle: 'italic' }} />
+                <MapChip bookId={book.id} ch={sec.start} end={sec.end} />
                 {!simple && sec.people?.length > 0 && (
                   <div className="row">
                     <span className="muted" style={{ fontSize: 'calc(12px * var(--ts))', marginRight: 4 }}>Key people</span>
@@ -294,6 +297,7 @@ export default function Book() {
                         <div className="sec-top"><span>Ch. {range(s2)}</span>{s2.years && <span>{s2.years}</span>}</div>
                         <h2>{s2.title}</h2>
                         <SectionSummary book={book} sec={s2} level={level} />
+                        <MapChip bookId={book.id} ch={s2.start} end={s2.end} />
                       </div>
                       <ChapterRows book={book} chapters={chs} level={level} notes={notes} />
                     </div>

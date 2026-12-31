@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Overview from './pages/Overview.jsx';
@@ -31,6 +31,8 @@ import Denominations from './pages/Denominations.jsx';
 import { KeyPeopleList, KeyPerson } from './pages/KeyPeople.jsx';
 import BookPeek from './components/BookPeek.jsx';
 
+const BibleMap = lazy(() => import('./pages/BibleMap.jsx'));
+
 function ScrollTop() {
   const { pathname } = useLocation();
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
@@ -38,6 +40,7 @@ function ScrollTop() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
   return (
     <>
       <ScrollTop />
@@ -49,6 +52,7 @@ export default function App() {
         <Route path="/people" element={<People />} />
         <Route path="/people/:id" element={<Person />} />
         <Route path="/prophecies" element={<Prophecies />} />
+        <Route path="/map" element={<Suspense fallback={<main className="bm-page" />}><BibleMap /></Suspense>} />
         <Route path="/kings" element={<Kings />} />
         <Route path="/daniel" element={<Daniel />} />
         <Route path="/daniel/written" element={<DanielDate />} />
@@ -76,14 +80,15 @@ export default function App() {
         <Route path="/history/:id" element={<ChurchHistory />} />
         <Route path="*" element={<Overview />} />
       </Routes>
-      <footer className="site-foot">
+      {/* The map fills the screen and quotes the BSB (public domain), so the ESV notice isn't shown there. */}
+      {pathname !== '/map' && <footer className="site-foot">
         <div className="wrap">
           Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway,
           a publishing ministry of Good News Publishers. Used by permission. All rights reserved.
           You may not copy or download more than 500 consecutive verses of the ESV Bible or more than one half of any book of the ESV Bible.
           Chapter text comes from the <a href="https://www.esv.org" target="_blank" rel="noopener">ESV API</a>.
         </div>
-      </footer>
+      </footer>}
       <BookPeek />
     </>
   );

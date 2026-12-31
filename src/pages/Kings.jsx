@@ -161,6 +161,7 @@ function KingDetail({ k, onPick }) {
       )}
       <h4>Read his story</h4>
       <div className="kg-chips">{k.read.split('; ').map((r) => <Passage key={r} text={r} />)}</div>
+      {k.start <= 931 && <Link to={`/map?y=${Math.min(930, Math.round((k.start + k.end) / 2))}`} className="kg-profile">The kingdoms in his day, on the map ›</Link>}
       <Link to={`/people/${charIdOfKing(k.id)}`} className="kg-profile">Full profile of {kingName(k)} ›</Link>
       <div className="kg-notes"><NoteEditor noteKey={noteKey('king', k.id)} title={`My notes on ${kingName(k)}`} /></div>
     </div>

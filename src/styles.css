@@ -3469,3 +3469,9 @@ html.jr-noscroll, html.jr-noscroll body { overflow: hidden; }
   .gl-row.lv-detailed .gl-w br { display: none; }
   .gl-row.lv-detailed .gl-wd::before { content: ' · '; }
 }
+
+/* Bible Map: "See on map" chips around the app, and the page's height before the map loads (the rest is in map/map.css) */
+.map-chip { width: fit-content; padding: 4px 12px; font-size: calc(13px * var(--ts)); color: var(--accent-ink); }
+.map-chip svg { flex: none; }
+.sl-station > .map-chip { margin: 0 0 10px 34px; }
+.bm-page { min-height: 60vh; }

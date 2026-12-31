@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ERAS, EMPIRES, getBook, getCharacter } from '../data/index.js';
 import { CHRONO } from '../data/chrono.js';
 import { TL_ERAS, TL_END, TL_LANES, TL_EMPIRES, EMPIRE_COLORS, yearLabel, rangeLabel } from '../data/timeline.js';
+import { MapEraLink } from './MapLink.jsx';
 import EraMore from './EraMore.jsx';
 import { PeekLink, PeekChip } from './BookPeek.jsx';
 import { pageZoom } from '../utils/zoom.js';
@@ -283,9 +284,10 @@ function Station({ era, y, dates }) {
           <div className="sl-emp">{emp.map((m, i) => <span key={m.id}>{i > 0 && ' → '}<PeekChip kind="empire" id={m.id} to={`/empire/${m.id}`}><i className="emp-dot" style={{ background: EMPIRE_COLORS[m.id] }} />{m.name}</PeekChip></span>)}</div>
         )}
       </div>
+      <MapEraLink eraId={era.id} />
       <details className="c-more sl-more">
         <summary>Period summary &amp; key people</summary>
-        <EraMore era={era} people={people} />
+        <EraMore era={era} people={people} map={false} />
       </details>
     </section>
   );
